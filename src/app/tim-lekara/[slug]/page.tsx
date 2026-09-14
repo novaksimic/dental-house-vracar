@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Star } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { useParams } from "next/navigation";
@@ -9,22 +10,47 @@ import "swiper/css";
 import "swiper/css/autoplay";
 
 
+export interface Doctor {
+  id: string;
+  image: string;
+
+  doctor: {
+    name: string;
+    title: string;
+  };
+
+  intro: {
+    title: string;
+    breadcrumbHome: string;
+    breadcrumbCurrent: string;
+  };
+
+  hero: {
+    description: string;
+    cta: string;
+  };
+
+  aboutDoctor: {
+    title: string;
+    paragraph1: string;
+    paragraph2: string;
+    paragraph3: string;
+  };
+
+  cta: {
+    title: string;
+    description: string;
+    button: string;
+  };
+
+  rating: string;
+
+  hobbies: {
+    images: string[];
+  };
+}
+
 export default function DoctorPage() {
-  const t = useTranslations("doctorPage");
-  const params = useParams();
-  const slug = params.slug;
-
-  // 🔥 Uzimamo sve doktore iz translations
-  const doctors = t.raw("doctors");
-  console.log(t.raw("doctors"));
-  const doctor = doctors.find((d: any) => d.id === slug);
-  console.log('slug', doctor)
-
-  // ✅ fallback
-  if (!doctor) {
-    return <div className="p-20 text-center">Doctor not found</div>;
-  }
-
   const heroRef = useRef(null);
 
   const { scrollYProgress } = useScroll({
@@ -33,6 +59,17 @@ export default function DoctorPage() {
   });
 
   const yParallax = useTransform(scrollYProgress, [0, 1], [0, -80]);
+
+  const t = useTranslations("doctorPage");
+  const params = useParams();
+  const slug = params.slug;
+
+  const doctors = t.raw("doctors") as Doctor[];
+  const doctor = doctors.find((d: Doctor) => d.id === slug);
+
+  if (!doctor) {
+    return <div className="p-20 text-center">Doctor not found</div>;
+  }
 
   const rating = Number(doctor.rating);
 
@@ -46,9 +83,9 @@ export default function DoctorPage() {
           </h1>
 
           <div className="text-slate-700 text-sm md:text-base">
-            <a href="/" className="hover:text-green-700">
+            <Link href="/" className="hover:text-green-700">
               {doctor.intro.breadcrumbHome}
-            </a>{" "}
+            </Link>{" "}
             /{" "}
             <span className="font-semibold">
               {doctor.intro.breadcrumbCurrent}
@@ -170,12 +207,12 @@ export default function DoctorPage() {
           <p className="max-w-2xl mx-auto mb-8">
             {doctor.cta.description}
           </p>
-          <a
+          <Link
             href="/kontakt"
             className="inline-block bg-teal-600 text-white px-8 py-3 rounded-xl hover:bg-teal-700"
           >
             {doctor.cta.button}
-          </a>
+          </Link>
         </div>
 
       </main>

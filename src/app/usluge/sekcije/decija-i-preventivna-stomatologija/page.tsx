@@ -5,6 +5,7 @@ import Header from "@/app/components/Header";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import ServicesAccordion from "../../service-accordion";
+import Link from "next/link";
 
 const SectionWrapper = ({ children }: { children: React.ReactNode }) => (
   <motion.section
@@ -76,13 +77,13 @@ export default function PreventiveDentistryPage() {
             </h1>
 
             <div className="text-slate-600 text-sm md:text-base space-x-2">
-              <a href="/" className="hover:text-mint transition">
+              <Link href="/" className="hover:text-mint transition">
                 {t("breadcrumbs.home")}
-              </a>
+              </Link>
               <span>/</span>
-              <a href="/usluge" className="hover:text-mint transition">
+              <Link href="/usluge" className="hover:text-mint transition">
                 {t("breadcrumbs.services")}
-              </a>
+              </Link>
               <span>/</span>
               <span className="font-semibold">
                 {t("breadcrumbs.current")}
